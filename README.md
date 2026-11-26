@@ -17,8 +17,8 @@ This repository implements a **perception-aware Bayesian optimization** framewor
 ## Key results
 
 - EI and JND-EI reduce simple regret by **4–7×** compared with random and grid baselines on **three of four surfaces**.
-- **TOST equivalence** (alpha = 0.05, JND bounds) declares EI and JND-EI **equivalent** on the unimodal surface (p = 0.040).
-- On the **asymmetric** and **timing-sensitive** surfaces, TOST p-values are **near threshold** (0.070 and 0.099), consistent with the hypothesis that perception-aware acquisition produces a **slightly different optimum** when timing dominates the reward.
+- **TOST equivalence** (alpha = 0.05, JND bounds) declares EI and JND-EI **equivalent** on the unimodal surface (p = 0.022).
+- On the **asymmetric** and **timing-sensitive** surfaces, TOST p-values are **further from threshold** (0.356 and 0.410), consistent with the hypothesis that perception-aware acquisition produces a **slightly different optimum** when timing dominates the reward.
 - The **multimodal** surface is inconclusive under TOST because both methods trap in equal-height basins.
 
 ## Repository layout
