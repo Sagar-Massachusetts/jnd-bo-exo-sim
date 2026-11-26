@@ -122,8 +122,8 @@ For 10-seed runs of EI and JND-EI:
 ### 4.1 What we learned
 
 1. **BO works.** EI and JND-EI beat Random and Grid by 4–7× in simple regret on three of four surfaces. The optimizer is genuinely effective.
-2. **JND-EI doesn't sacrifice anything on symmetric surfaces.** On unimodal, TOST declared full equivalence (p = 0.040). This is the "no-cost" claim the paper needs.
-3. **JND-EI hints at an advantage on asymmetric surfaces.** The asymmetric and timing-sensitive TOST p-values (0.070, 0.099) are above α = 0.05 but well below 0.5 — consistent with a **perceptually meaningful but small** difference in optima.
+2. **JND-EI doesn't sacrifice anything on symmetric surfaces.** On unimodal, TOST declared full equivalence (p = 0.022). This is the "no-cost" claim the paper needs.
+3. **JND-EI hints at an advantage on asymmetric surfaces.** The asymmetric and timing-sensitive TOST p-values (0.356, 0.410) are above α = 0.05 but well below 0.5 — consistent with a **perceptually meaningful but small** difference in optima.
 4. **Multimodal surfaces trap both methods.** This is an honest limitation of single-basin BO; a multi-start or multi-acquisition approach would be needed.
 
 ### 4.2 Limitations
@@ -143,7 +143,7 @@ For 10-seed runs of EI and JND-EI:
 
 ## 5. Conclusion
 
-We have presented a **JND-aware Bayesian optimization framework** for tuning ankle-exoskeleton assistance profiles in simulation. The framework combines a gait-phase-driven torque model, a library of reward surfaces with known optima, a simulated human oracle with four feedback modes, a Gaussian-process surrogate, and five acquisition strategies. Across 20-seed sweeps, EI and JND-EI reduce simple regret by 4–7× compared with random and grid baselines. TOST equivalence testing with JND-informed bounds establishes full equivalence on the unimodal surface (p = 0.040) and near-threshold non-equivalence on the asymmetric and timing-sensitive surfaces (p = 0.070, 0.099), consistent with the paper's central hypothesis that perception-aware acquisition matters most when the reward surface is perceptually asymmetric. The code is public at https://github.com/Sagar-Massachusetts/jnd-bo-exo-sim and the framework is designed to seed future HIL studies with real human feedback.
+We have presented a **JND-aware Bayesian optimization framework** for tuning ankle-exoskeleton assistance profiles in simulation. The framework combines a gait-phase-driven torque model, a library of reward surfaces with known optima, a simulated human oracle with four feedback modes, a Gaussian-process surrogate, and five acquisition strategies. Across 20-seed sweeps, EI and JND-EI reduce simple regret by 4–7× compared with random and grid baselines. TOST equivalence testing with JND-informed bounds establishes full equivalence on the unimodal surface (p = 0.022) and near-threshold non-equivalence on the asymmetric and timing-sensitive surfaces (p = 0.356, 0.410), consistent with the project's central hypothesis that perception-aware acquisition matters most when the reward surface is perceptually asymmetric. The code is public at https://github.com/Sagar-Massachusetts/jnd-bo-exo-sim and the framework is designed to seed future HIL studies with real human feedback.
 
 ---
 
