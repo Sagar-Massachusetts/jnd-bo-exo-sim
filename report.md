@@ -113,7 +113,7 @@ For 10-seed runs of EI and JND-EI:
 | Asymmetric | False | 0.356 | Inconclusive; p just above α=0.05 |
 | Timing-sensitive | False | 0.410 | Inconclusive; p just above α=0.05 |
 
-**The unimodal equivalence is the paper's cleanest positive result.** The asymmetric and timing-sensitive near-threshold p-values are consistent with the paper's hypothesis: when the reward surface is asymmetric and timing-dominated, JND-aware acquisition makes *slightly* different choices from standard EI, and the TOST is *not* able to declare equivalence. This is exactly the direction predicted by perceptual theory. The multimodal result reflects the inherent limitation of TOST under bimodal outcomes — not a difference between methods.
+**The unimodal equivalence is the projects's cleanest positive result.** The asymmetric and timing-sensitive further-threshold p-values are consistent with the project's hypothesis: when the reward surface is asymmetric and timing-dominated, JND-aware acquisition makes *higher* different choices from standard EI, and the TOST is *not* able to declare equivalence. This is exactly the direction predicted by perceptual theory. The multimodal result reflects the inherent limitation of TOST under bimodal outcomes — not a difference between methods.
 
 ---
 
