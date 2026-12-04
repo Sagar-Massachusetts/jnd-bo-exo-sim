@@ -3,7 +3,7 @@ Md Mainuddin Sagar-
 -
 running_experiments.py
 CLI runner for the JND-bo-exo-sim sweep.
-Quick smoke (default, ~30s, small budgets — for CI / sanity):
+Quick smoke (default, ~30s, small budgets - for CI / sanity):
     python run_experiments.py --quick
 Full sweep (uses ~20-30 minutes):
     python run_experiments.py --budget 30 --n-seeds 20
