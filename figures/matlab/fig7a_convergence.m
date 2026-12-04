@@ -1,9 +1,9 @@
 % Md Mainuddin Sagar
 % fig7a_convergence.m
 % Convergence-band figure (mean ± 95% CI across seeds).
-% Reads results/tables/sweep_summary.csv for final values; if you need the
-% full curves, run demo_step7.py first to export histories, or use the
-% Python script figures/fig7a_convergence.py.
+% Reads results/tables/sweep_summary.csv for final values
+% For full curves, I ran demo_step7.py first to export histories, and then
+% Python script for figures/fig7a_convergence.py.
 %
 % Runs standalone in MATLAB 2026 in my macbook.
 
