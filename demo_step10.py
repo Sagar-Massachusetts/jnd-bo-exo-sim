@@ -1,8 +1,8 @@
 """
 Md Mainuddin Sagar-
 -
-demo_step10.py produces results/figures/fig10_master_summary.png : a 6-panel summary of the
-entire project, suitable for a paper figure or thesis chapter.
+demo_step10.py produces results/figures/fig10_master_summary.png : a panel summary of the
+entire project, suitable for a conference paper figure.
 
 Panels
 1. Convergence bands       : EI vs JND-EI vs random on unimodal
