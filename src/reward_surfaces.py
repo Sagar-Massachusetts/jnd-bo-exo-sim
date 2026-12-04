@@ -30,7 +30,7 @@ import numpy as np
 from src.torque_profile import PARAM_BOUNDS, clamp_params
 
 # Normalized-in-unit-cube helpers
-# We map parameters to [0, 1] using PARAM_BOUNDS so that all surfaces are
+# We map parameters to [0, 1] using param bounds so that all surfaces are
 # expressed in the same geometry. This makes comparisons between surfaces fair I believe.
 
 _LO = PARAM_BOUNDS[:, 0]
