@@ -1,7 +1,7 @@
 Changelog
 All notable changes to jnd-bo-exo-sim are documented here.
 
-[v1.0] — 2026-11-09 — Final project submission
+[v1.0] — 2026-12-12 — Final project submission
 Added
 Full simulation testbed for JND-informed Bayesian optimization of an ankle-exoskeleton torque profile.
 
@@ -26,9 +26,9 @@ demo_step2.py through demo_step10.py — one script per figure.
 Results at v1.0
 EI and JND-EI reduce simple regret by 4-7x vs random/grid on 3 of 4 surfaces.
 
-TOST equivalence declares EI and JND-EI equivalent on the unimodal surface (p = 0.040).
+TOST equivalence declares EI and JND-EI equivalent on the unimodal surface (p = 0.022).
 
-Asymmetric and timing-sensitive surfaces are near-threshold non-equivalent (p = 0.070 and p = 0.099), consistent with the perceptual asymmetry hypothesis.
+Asymmetric and timing-sensitive surfaces are near-threshold non-equivalent (p = 0.356 and p = 0.410), consistent with the perceptual asymmetry hypothesis.
 
 Multimodal surface is TOST-inconclusive (bimodal traps, honest limitation).
 
