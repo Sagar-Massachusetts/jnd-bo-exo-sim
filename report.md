@@ -14,9 +14,9 @@ We present a perception-aware Bayesian optimization (BO) framework for tuning a 
 
 ## 1. Introduction
 
-Human-in-the-loop (HIL) optimization has become the dominant paradigm for tuning the assistance profile of wearable exoskeletons. The human's subjective response — comfort, preference, or metabolic cost — is the objective the optimizer maximizes; the exoskeleton's torque parameters are the decision variables. The two most common algorithms used in this context are Bayesian optimization (BO) via Expected Improvement, and the covariance matrix adaptation evolution strategy (CMA-ES).
+Human-in-the-loop (HIL) optimization has become the dominant paradigm for tuning the assistance profile of wearable exoskeletons. The human's subjective response - comfort, preference, or metabolic cost - is the objective the optimizer maximizes; the exoskeleton's torque parameters are the decision variables. The two most common algorithms used in this context are Bayesian optimization (BO) via Expected Improvement, and the covariance matrix adaptation evolution strategy (CMA-ES).
 
-A central unsolved question is *what reward function* the optimizer should target. Preference and comfort are cheap to elicit but subjective; metabolic cost is objective but requires lab-grade indirect calorimetry. In this project we focus on the *perceptual* dimension: the reward surface the human actually experiences is not smooth — it has perceptual asymmetries. The human's ability to distinguish two parameter settings depends on **where in the parameter space** the settings lie, governed by the just-noticeable difference (JND) of each parameter. A good optimizer must therefore **not waste queries** on trials whose predicted difference falls below the human's perceptual threshold.
+A central unsolved question is *what reward function* the optimizer should target. Preference and comfort are cheap to elicit but subjective; metabolic cost is objective but requires lab-grade indirect calorimetry. In this project we focus on the *perceptual* dimension: the reward surface the human actually experiences is not smooth - it has perceptual asymmetries. The human's ability to distinguish two parameter settings depends on **where in the parameter space** the settings lie, governed by the just-noticeable difference (JND) of each parameter. A good optimizer must therefore **not waste queries** on trials whose predicted difference falls below the human's perceptual threshold.
 
 We present a JND-aware variant of Expected Improvement. At each iteration, candidates whose parameter vector is perceptually indistinguishable from the current best are **penalized** in the acquisition function. The result, we hypothesize, is an optimizer that preserves EI's precision on symmetric surfaces while achieving slightly better performance on surfaces where perceptual asymmetry matters.
 
@@ -38,10 +38,10 @@ where θ = [rise_time, peak_timing, fall_time, peak_torque] and ramp is a piecew
 
 Four surfaces are used to test different aspects of the optimizer:
 
-1. **Unimodal** — a single smooth Gaussian peak. Baseline case; all reasonable optimizers should reach the optimum.
-2. **Multimodal** — two equal-height peaks. Tests whether the optimizer is trapped in a single basin.
-3. **Asymmetric** — sharp rise, slow fall. Tests behavior on skewed surfaces.
-4. **Timing-sensitive** — reward depends strongly on peak_timing and weakly on peak_torque. Mirrors the perceptual asymmetry of real human reward.
+1. **Unimodal** - a single smooth Gaussian peak. Baseline case; all reasonable optimizers should reach the optimum.
+2. **Multimodal** - two equal-height peaks. Tests whether the optimizer is trapped in a single basin.
+3. **Asymmetric** - sharp rise, slow fall. Tests behavior on skewed surfaces.
+4. **Timing-sensitive** - reward depends strongly on peak_timing and weakly on peak_torque. Mirrors the perceptual asymmetry of real human reward.
 
 Each surface exposes its true optimum (used for computing simple regret) but the optimizer does not see it.
 
@@ -64,11 +64,11 @@ A Matern(ν=2.5) + WhiteKernel GP is fit to the observed (params, reward) pairs 
 
 Five strategies are compared:
 
-1. **Random** — uniform sampling.
-2. **Grid** — a fixed 6⁴ grid, visited in order.
-3. **EI** — standard Expected Improvement.
-4. **Thompson sampling** — sample one GP posterior function, take its argmax.
-5. **JND-EI** — EI, but candidates within JND of the current best have their EI scaled by 0.05.
+1. **Random** - uniform sampling.
+2. **Grid** - a fixed 6⁴ grid, visited in order.
+3. **EI** - standard Expected Improvement.
+4. **Thompson sampling** - sample one GP posterior function, take its argmax.
+5. **JND-EI** - EI, but candidates within JND of the current best have their EI scaled by 0.05.
 
 ### 2.6 Optimization protocol
 
@@ -113,7 +113,7 @@ For 10-seed runs of EI and JND-EI:
 | Asymmetric | False | 0.356 | Inconclusive; p just above α=0.05 |
 | Timing-sensitive | False | 0.410 | Inconclusive; p just above α=0.05 |
 
-**The unimodal equivalence is the projects's cleanest positive result.** The asymmetric and timing-sensitive further-threshold p-values are consistent with the project's hypothesis: when the reward surface is asymmetric and timing-dominated, JND-aware acquisition makes *higher* different choices from standard EI, and the TOST is *not* able to declare equivalence. This is exactly the direction predicted by perceptual theory. The multimodal result reflects the inherent limitation of TOST under bimodal outcomes — not a difference between methods.
+**The unimodal equivalence is the projects's cleanest positive result.** The asymmetric and timing-sensitive further-threshold p-values are consistent with the project's hypothesis: when the reward surface is asymmetric and timing-dominated, JND-aware acquisition makes *higher* different choices from standard EI, and the TOST is *not* able to declare equivalence. This is exactly the direction predicted by perceptual theory. The multimodal result reflects the inherent limitation of TOST under bimodal outcomes - not a difference between methods.
 
 ---
 
@@ -123,7 +123,7 @@ For 10-seed runs of EI and JND-EI:
 
 1. **BO works.** EI and JND-EI beat Random and Grid by 4–7× in simple regret on three of four surfaces. The optimizer is genuinely effective.
 2. **JND-EI doesn't sacrifice anything on symmetric surfaces.** On unimodal, TOST declared full equivalence (p = 0.022). This is the "no-cost" claim the paper needs.
-3. **JND-EI hints at an advantage on asymmetric surfaces.** The asymmetric and timing-sensitive TOST p-values (0.356, 0.410) are above α = 0.05 but well below 0.5 — consistent with a **perceptually meaningful but small** difference in optima.
+3. **JND-EI hints at an advantage on asymmetric surfaces.** The asymmetric and timing-sensitive TOST p-values (0.356, 0.410) are above α = 0.05 but well below 0.5 - consistent with a **perceptually meaningful but small** difference in optima.
 4. **Multimodal surfaces trap both methods.** This is an honest limitation of single-basin BO; a multi-start or multi-acquisition approach would be needed.
 
 ### 4.2 Limitations
@@ -149,7 +149,7 @@ We have presented a **JND-aware Bayesian optimization framework** for tuning ank
 
 ## References
 
-*(To be completed with the paper's full bibliography. Key references:)*
+*(Key references:)*
 
 - Lakens, D. (2017). Equivalence tests: A practical primer. *Social Psychological and Personality Science*.
 - Peng et al. (2022). Actuation-timing perception of a powered ankle exoskeleton.
@@ -160,7 +160,7 @@ We have presented a **JND-aware Bayesian optimization framework** for tuning ank
 
 ---
 
-## Appendix A — Reproducibility
+## Appendix A - Reproducibility
 
 All code is in the public GitHub repo. The exact command sequence for reproduction:
 
@@ -170,6 +170,6 @@ cd jnd-bo-exo-sim
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q tests/                          # 70 tests, all pass
+pytest -q tests/                          # 66 tests, all pass
 python demo_step10.py                     # master summary figure
 Individual step demos (demo_step2.py … demo_step9.py) reproduce each figure in the paper one at a time.
