@@ -6,7 +6,7 @@
 clear; clc; close all;
 
 %% Style format 
-%FIG_TITLE      = 'TOST equivalence of EI and JND-EI optima (JND-informed bounds)';
+FIG_TITLE      = 'TOST equivalence of EI and JND-EI optima (JND-informed bounds)';
 OUT_DIR        = fullfile('figures', 'output');
 OUT_NAME       = 'fig9_tost_equivalence_matlab';
 SURFACES_ORDER = {'unimodal','multimodal','asymmetric','timing_sensitive'};
