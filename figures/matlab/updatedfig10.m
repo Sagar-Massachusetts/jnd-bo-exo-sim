@@ -1,8 +1,10 @@
 % Md Mainuddin Sagar
+% Master summary figure generation
+%
 clear; clc; close all;
 
 %% Style Block
-%Figure title      = 'JND-informed Bayesian optimization for ankle-exoskeleton tuning';
+Figure title      = 'JND-informed Bayesian optimization for ankle-exoskeleton tuning';
 OUT_DIR        = fullfile('figures', 'output');
 OUT_NAME       = 'fig10_master_summary_matlab';
 METHODS        = {'random','grid','ei','ts','jnd_ei'};
@@ -43,24 +45,24 @@ set(gca,'XTick',1:nS, ...
     'XTickLabel', cellfun(@(s) SURFACE_LABELS(s), SURFACES, 'UniformOutput',false), ...
     'XTickLabelRotation', 15);
 
-%  global axes styling (set BEFORE ylabel so label inherits font) 
+%  global axes styling
 ax = gca;
 ax.FontSize          = 11;         % tick labels (x and y values)
 ax.FontName          = 'Helvetica';
 ax.LineWidth         = 1.0;
 ax.YLabel.FontSize   = 12;
 ax.YLabel.FontName   = 'Helvetica';
-% ax.Title.FontSize  = 12;         % uncomment if you re-enable title
+ax.Title.FontSize  = 12;       
 
-%  axis label (created after font is set) 
+%  axis label which is created after font is set 
 ylabel('Simple regret (lower is better)');
-%title('(a) Regret across surfaces');
+title('(a) Regret across surfaces');
 
 % legend 
 legend(cellfun(@(m) METHOD_LABELS(m), METHODS, 'UniformOutput',false), ...
     'Location','best','FontSize',10,'NumColumns',2);
 
-grid off;    % restore original; use grid off only if intentional and applied to all panels
+grid off; 
 
 % exporting output
 exportgraphics(fig, fullfile(OUT_DIR,[OUT_NAME '_a.pdf']), 'ContentType','vector');
@@ -72,18 +74,18 @@ exportgraphics(fig, fullfile(OUT_DIR,[OUT_NAME '_a.png']), 'Resolution',1200);
 fig = figure('Color','w','Position',[100 100 700 500],'Visible','on');
 hold on; box on;
 
-% 1) listing only surface entries, skip 'meta' if present
+% 1) listing only surface entries, skipping 'meta'
 snames = fieldnames(tost);
 snames = snames(~strcmp(snames,'meta'));
 nS_b   = numel(snames);
 
-%  2) read equivalence flag from either schema
+%  2) reading equivalence flag from either schema
 vals = zeros(1, nS_b);
 ps   = nan(1, nS_b);
 deg  = false(1, nS_b);
 for i = 1:nS_b
     s = tost.(snames{i});
-    if isfield(s,'all_equivalent_95')        % publication-safe schema
+    if isfield(s,'all_equivalent_95')      
         vals(i) = double(s.all_equivalent_95);
     elseif isfield(s,'all_equivalent')       % legacy schema
         vals(i) = double(s.all_equivalent);
@@ -114,7 +116,7 @@ for i = 1:nS_b
     end
 end
 
-% 5) flagging degenerate surfaces (EI == JND-EI) so the figure is honest
+% 5) flagging degenerate surfaces (EI == JND-EI)
 for i = 1:nS_b
     if deg(i)
         text(i, 1.05, 'degenerate', ...
@@ -128,7 +130,7 @@ end
 set(gca,'XTick',1:nS_b,'XTickLabel',snames,'XTickLabelRotation',15);
 ylim([0 1.2]);
 
-% global axes styling (setting BEFORE ylabel so label inherits font)
+% global axes styling
 ax = gca;
 ax.FontSize          = 11;         % tick labels (x and y values)
 ax.FontName          = 'Helvetica';
@@ -137,7 +139,7 @@ ax.YLabel.FontSize   = 12;
 ax.YLabel.FontName   = 'Helvetica';
 
 ylabel('1 = equivalent within JND');
-%title('(b) TOST: EI vs JND-EI');
+title('(b) TOST: EI vs JND-EI');
 
 % 5b) status legend 
 hGreen = patch(NaN,NaN,[0.20 0.70 0.20]);
@@ -173,24 +175,24 @@ set(gca,'XTick',1:nS, ...
     'XTickLabel', cellfun(@(s) SURFACE_LABELS(s), SURFACES, 'UniformOutput',false), ...
     'XTickLabelRotation', 15);
 
-% global axes styling (set BEFORE ylabel so label inherits font)
+% global axes styling which is set before ylabel so label inherits font
 ax = gca;
 ax.FontSize          = 11;         % tick labels (x and y values)
 ax.FontName          = 'Helvetica';
 ax.LineWidth         = 1.0;
 ax.YLabel.FontSize   = 12;
 ax.YLabel.FontName   = 'Helvetica';
-% ax.Title.FontSize  = 12;         % uncomment if you re-enable title
+ ax.Title.FontSize  = 12;        
 
-% axis label (created after font is set)
+% axis label which is created after font is set
 ylabel('Trials to 80% of optimum');
-%title('(c) Sample efficiency');
+title('(c) Sample efficiency');
 
-% legend (match panel (a): 10-pt, 2 columns) 
+% legend (matching panel (a): 10-pt, 2 columns) 
 legend(cellfun(@(m) METHOD_LABELS(m), METHODS, 'UniformOutput',false), ...
     'Location','best','FontSize',10,'NumColumns',2);
 
-grid off;    % match panels (a)/(b); use off only if applied to all three
+grid off;  
 
 %  exporting
 exportgraphics(fig, fullfile(OUT_DIR,[OUT_NAME '_c.pdf']), 'ContentType','vector');
