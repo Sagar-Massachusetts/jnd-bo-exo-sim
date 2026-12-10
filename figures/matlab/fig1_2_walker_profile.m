@@ -48,7 +48,6 @@ xline(0.60, ':', 'Toe-Off (~0.60)', 'LabelVerticalAlignment', 'top', ...
 % Labels, Title, and Styling
 xlabel('Gait phase (fraction of stride)', 'FontSize', 12, 'FontWeight', 'bold');
 ylabel('Ankle torque (N\cdotm/kg) (Normalized)', 'FontSize', 12, 'FontWeight', 'bold');
-%title('Mass-Normalized Ankle Torque Profiles (70 kg Subject)', 'FontSize', 14, 'FontWeight', 'bold');
 legend('Location', 'northwest', 'FontSize', 11);
 
 xlim([0, 1]);
