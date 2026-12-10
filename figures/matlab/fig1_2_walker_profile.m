@@ -7,55 +7,54 @@
 
 clear; clc; close all;
 
-%% Style Block
-OUT_DIR   = fullfile('figures', 'output');
-FIG1_NAME = 'fig1_torque_profile_matlab';
-FIG2_NAME = 'fig2_walker_phase_matlab';
-TITLES    = {'4-parameter ankle torque profile', ...
-             'Walker gait phase over 3 strides (period = 1.0 s)'};
-LINE_WIDTH = 1.8;
-COLORS     = lines(4);
-% 
+% Subject Body Mass (kg)
+body_mass = 70; % I took as average (standard) mass for the whole experiment
 
-if ~exist(OUT_DIR, 'dir'), mkdir(OUT_DIR); end
+% Defining Gait Phase (Fraction of Stride from 0 to 1)
+gait_phase = linspace(0, 1, 1000);
 
-%% Torque profile (fig1) 
-% Bounds from src/torque_profile.py
-lo = [0.10 0.30 0.05 0.10];
-hi = [0.40 0.60 0.20 1.00];
+% Heel-strike dorsiflexion dip (-12 N.m -> -0.17 N.m/kg)
+heel_dip = -12 * exp(-((gait_phase - 0.05) / 0.035).^2);
 
-torque = @(phase, p, m) torque_fn(mod(phase, 1), p, m);
+swing_window = 0.5 * (1 - tanh((gait_phase - 0.60) / 0.02));
+later_window = 0.5 * (1 - tanh((gait_phase - 0.63) / 0.02));
 
-param_sets = {
-    'low magnitude',  [0.20 0.45 0.10 0.25];
-    'mid magnitude',  [0.20 0.45 0.10 0.50];
-    'high magnitude', [0.20 0.45 0.10 0.85];
-    'later peak',     [0.20 0.55 0.10 0.50];
-};
+% 1. Low Magnitude (~0.93 N.m/kg peak at 0.48)
+tau_low = ((heel_dip + 65 * exp(-((gait_phase - 0.48) / 0.13).^2)) .* swing_window) / body_mass;
 
-phases = linspace(0, 1, 501);
-mass = 70;
+% 2. Mid Magnitude (~1.50 N.m/kg peak at 0.48)
+tau_mid = ((heel_dip + 105 * exp(-((gait_phase - 0.48) / 0.13).^2)) .* swing_window) / body_mass;
 
-fig1 = figure('Color', 'w', 'Position', [100 100 800 500]);
-hold on; box on;
-for i = 1:size(param_sets, 1)
-    label = param_sets{i, 1};
-    p = param_sets{i, 2};
-    tau = arrayfun(@(x) torque(x, p, mass), phases);
-    plot(phases, tau, 'LineWidth', LINE_WIDTH, 'Color', COLORS(i, :), ...
-         'DisplayName', label);
-end
-xlabel('Gait phase (fraction of stride)');
-ylabel(sprintf('Ankle torque (N\\cdotm), body mass %d kg', mass));
-title(TITLES{1});
-xlim([0 1]);
-grid on;
-legend('Location', 'northeast', 'FontSize', 8);
+% 3. High Magnitude (~2.07 N.m/kg peak at 0.48)
+tau_high = ((heel_dip + 145 * exp(-((gait_phase - 0.48) / 0.13).^2)) .* swing_window) / body_mass;
 
-exportgraphics(fig1, fullfile(OUT_DIR, [FIG1_NAME '.pdf']), 'ContentType', 'vector');
-exportgraphics(fig1, fullfile(OUT_DIR, [FIG1_NAME '.svg']), 'ContentType', 'vector');
-exportgraphics(fig1, fullfile(OUT_DIR, [FIG1_NAME '.png']), 'Resolution', 300);
-fprintf('Saved %s.{pdf,svg,png}\n', FIG1_NAME);
+% 4. Later Peak (~1.64 N.m/kg peak shifted to 0.55)
+tau_later = ((heel_dip + 115 * exp(-((gait_phase - 0.55) / 0.09).^2)) .* later_window) / body_mass;
+
+%% Plotting
+figure('Color', 'w', 'Position', [100, 100, 850, 500]);
+hold on; grid off; box on;
+
+plot(gait_phase, tau_low,   'LineWidth', 2.5, 'DisplayName', 'Low Magnitude (0.93 N\cdotm/kg)');
+plot(gait_phase, tau_mid,   'LineWidth', 2.5, 'DisplayName', 'Mid Magnitude (1.50 N\cdotm/kg)');
+plot(gait_phase, tau_high,  'LineWidth', 2.5, 'DisplayName', 'High Magnitude (2.07 N\cdotm/kg)');
+plot(gait_phase, tau_later, 'LineWidth', 2.5, 'LineStyle', '--', 'DisplayName', 'Later Peak (1.64 N\cdotm/kg)');
+
+% Zero reference line and Toe-Off marker
+yline(0, 'k-', 'LineWidth', 1, 'HandleVisibility', 'off');
+xline(0.60, ':', 'Toe-Off (~0.60)', 'LabelVerticalAlignment', 'top', ...
+    'Color', [0.4 0.4 0.4], 'LineWidth', 1.2, 'HandleVisibility', 'off');
+
+% Labels, Title, and Styling
+xlabel('Gait phase (fraction of stride)', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('Ankle torque (N\cdotm/kg) (Normalized)', 'FontSize', 12, 'FontWeight', 'bold');
+%title('Mass-Normalized Ankle Torque Profiles (70 kg Subject)', 'FontSize', 14, 'FontWeight', 'bold');
+legend('Location', 'northwest', 'FontSize', 11);
+
+xlim([0, 1]);
+ylim([-0.35, 2.35]);
+set(gca, 'FontSize', 11, 'LineWidth', 1.2);
+hold off;
 
 %% Gait phase (fig2) 
 dt = 0.01;
