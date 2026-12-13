@@ -48,6 +48,8 @@ text
 
 ## Reproducing the results
 
+# Md Mainuddin Sagar
+
 ```bash
 git clone https://github.com/Sagar-Massachusetts/jnd-bo-exo-sim.git
 cd jnd-bo-exo-sim
